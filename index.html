@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Homes - Encuentra tu hogar ideal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f1419;
+            color: #fff;
+        }
+
+        /* Header */
+        header {
+            background-color: #1a2332;
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b9d;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 20, 25, 0.7), rgba(15, 20, 25, 0.7)),
+                        url('imagenes/portada.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(44, 79, 94, 0.6) 0%, rgba(26, 47, 61, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image {
+            width: 400px;
+            height: 400px;
+            margin: 0 auto 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 5px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #d4af37;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Property Section */
+        .properties-section {
+            background: linear-gradient(180deg, #1a2f3d 0%, #0f1419 100%);
+            padding: 80px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .property-card {
+            background-color: #1a2332;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #d4af37 0%, #8b7355 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.1);
+        }
+
+        .property-icon {
+            font-size: 80px;
+            opacity: 0.3;
+        }
+
+        .property-info {
+            padding: 25px;
+        }
+
+        .property-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .property-location {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #d4af37;
+            font-size: 14px;
+        }
+
+        .property-price {
+            font-size: 28px;
+            color: #ff6b9d;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-ver-propiedad {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff4081 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+
+        .btn-ver-propiedad:hover {
+            transform: scale(1.05);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #d4af37 0%, #8b7355 100%);
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #1a2332;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #1a2332;
+        }
+
+        .btn-contacto {
+            background-color: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-contacto:hover {
+            background-color: #ff4081;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0e13;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                width: 280px;
+                height: 280px;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Premium Homes</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#propiedades">Propiedades</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <!-- IMAGEN PORTADA CENTRADA -->
+            <div class="hero-image">
+                <img src="imagenes/portada.jpg" alt="Casa de lujo">
+            </div>
+            
+            <h1>Encuentra tu hogar ideal</h1>
+            <p>Las mejores propiedades en las mejores ubicaciones</p>
+        </div>
+    </section>
+
+    <section class="properties-section" id="propiedades">
+        <h2 class="section-title">Propiedades Destacadas</h2>
+        <div class="properties-grid">
+            <div class="property-card">
+                <div class="property-image">
+                    <!-- OPCIÓN 1: Imagen desde URL de internet -->
+                    <img src="imagenes/propiedad1.jpg" alt="Casa Moderna">
+                </div>
+                <div class="property-info">
+                    <h3 class="property-title">Casa Moderna en Zona Premium</h3>
+                    <p class="property-location">📍 Miraflores, Lima</p>
+                    <div class="property-features">
+                        <span>🛏️ 4 hab</span>
+                        <span>🚿 3 baños</span>
+                        <span>📏 250 m²</span>
+                    </div>
+                    <div class="property-price">$450,000</div>
+                    <button class="btn-ver-propiedad">Ver Propiedad</button>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="property-image">
+                    <!-- OPCIÓN 2: Imagen desde carpeta local (images/apartamento.jpg) -->
+                    <img src="imagenes/propiedad2.jpg" alt="Apartamento de Lujo">
+                </div>
+                <div class="property-info">
+                    <h3 class="property-title">Apartamento de Lujo</h3>
+                    <p class="property-location">📍 San Isidro, Lima</p>
+                    <div class="property-features">
+                        <span>🛏️ 3 hab</span>
+                        <span>🚿 2 baños</span>
+                        <span>📏 180 m²</span>
+                    </div>
+                    <div class="property-price">$320,000</div>
+                    <button class="btn-ver-propiedad">Ver Propiedad</button>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="property-image">
+                    <!-- OPCIÓN 3: Otra imagen de internet -->
+                    <img src="imagenes/propiedad3.jpg" alt="Villa con Jardín">
+                </div>
+                <div class="property-info">
+                    <h3 class="property-title">Villa con Jardín</h3>
+                    <p class="property-location">📍 La Molina, Lima</p>
+                    <div class="property-features">
+                        <span>🛏️ 5 hab</span>
+                        <span>🚿 4 baños</span>
+                        <span>📏 350 m²</span>
+                    </div>
+                    <div class="property-price">$580,000</div>
+                    <button class="btn-ver-propiedad">Ver Propiedad</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contacto">
+        <h2>¿Listo para encontrar tu hogar?</h2>
+        <p>Contáctanos hoy y te ayudaremos a encontrar la propiedad perfecta</p>
+        <button class="btn-contacto">Contáctanos Ahora</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Premium Homes. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto de hover en las tarjetas
+        const propertyCards = document.querySelectorAll('.property-card');
+        propertyCards.forEach(card => {
+            card.addEventListener('click', function() {
+                alert('Funcionalidad de ver propiedad - Aquí se abriría el detalle completo');
+            });
+        });
+
+        // Botón de contacto
+        document.querySelector('.btn-contacto').addEventListener('click', function() {
+            alert('Formulario de contacto - Aquí se abriría un modal o formulario de contacto');
+        });
+    </script>
+</body>
+</html>
